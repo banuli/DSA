@@ -2,21 +2,21 @@ class Solution {
     public boolean isValid(String s) {
         Stack<Character> st = new Stack<>();
 
-        for(int i=0;i<s.length();i++){
+        int n = s.length();
+        for(int i=0;i<n;i++){
             char ch = s.charAt(i);
-            if(ch == '(' || ch == '{' || ch == '['){
+            if(ch =='(' || ch == '{' || ch == '['){
                 st.push(ch);
             }else{
-                if(st.size() == 0) return false;
-            
-                char chPop = st.pop();
-                if(ch == ')' && chPop != '(') return false;
-                if(ch == ']'&& chPop != '[') return false;
-                if((ch == '}' && chPop != '{')) return false;
+                if(st.isEmpty()) return false;
+                char checkCh = st.pop();
+                if(ch == ')' && checkCh != '(') return false;
+                if(ch == ']' && checkCh != '[') return false;
+                if(ch == '}' && checkCh != '{') return false;
             }
         }
-        if(st.size() != 0) return false;
-
+        if(st.size() > 0) return false;
         return true;
+
     }
 }
