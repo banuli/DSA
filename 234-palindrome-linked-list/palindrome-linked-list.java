@@ -11,35 +11,47 @@
 class Solution {
     public boolean isPalindrome(ListNode head) {
 
+        // base case if only one value in th Linked list
         if(head == null || head.next == null) return true;
 
+        // if there is only 2 values in the linked list
+        if(head.next.next == null){
+            if(head.val == head.next.val){
+                return true;
+            }else{
+                return false;
+            }
+        }
+        // get the fast and the slow pointer to get the mid of the array
         ListNode slow = head;
         ListNode fast = head.next.next;
+        
 
-        while(fast != null && fast.next != null){
+        while(fast !=null && fast.next != null){
             slow = slow.next;
             fast = fast.next.next;
         }
 
-        ListNode cur = slow.next;
+        // now break the link
+        fast = slow.next;
         slow.next = null;
-        // reverde the left node
         ListNode prev = null;
-        while(cur != null ){
-            ListNode temp = cur.next;;
-            cur.next = prev;
-            prev = cur;
-            cur = temp;
+
+        // reverse the fast part
+        while(fast != null){
+            ListNode temp = fast.next;
+            fast.next = prev;
+            prev = fast;
+            fast = temp;
         }
+
         while(head != null && prev != null){
             if(head.val != prev.val){
                 return false;
             }
             head = head.next;
-            prev= prev.next;
+            prev = prev.next;
         }
-
         return true;
-        
     }
 }
