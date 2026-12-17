@@ -10,31 +10,30 @@
  */
 class Solution {
     public ListNode mergeKLists(ListNode[] lists) {
+
+        ListNode dummy = new ListNode(0);
+        ListNode temp = dummy;
+
         int n = lists.length;
 
         PriorityQueue<ListNode> pq = new PriorityQueue<>((a,b)->(a.val-b.val));
-
         for(int i=0;i<n;i++){
             if(lists[i] != null){
-                ListNode temp = lists[i];
-                pq.add(temp);
+                pq.add(lists[i]);
             }
-
         }
-
-        ListNode ans = new ListNode(0);
-        ListNode cur = ans;
 
         while(pq.size() > 0){
-            ListNode node = pq.poll();
-            cur.next = node;
-            cur = cur.next;
-            if(node.next != null){
-                node = node.next;
-                ListNode temp =  node;
-                pq.add(temp); 
+            ListNode p = pq.poll();
+            temp.next = p;
+            temp=temp.next;
+
+            if(p.next != null){
+                p=p.next;
+                pq.add(p);
             }
         }
-        return ans.next;
+
+        return dummy.next;
     }
 }
