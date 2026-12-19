@@ -15,18 +15,17 @@
  */
 class Solution {
     List<Integer> result = new ArrayList<>();
-    public void postOrder(TreeNode root){
-        if(root == null)return;
 
-        postOrder(root.left);
-        postOrder(root.right);
+    public void postOrdT(TreeNode root){
+        if(root == null) return;
+
+        postOrdT(root.left);
+        postOrdT(root.right);
         result.add(root.val);
-
-        return;
-
     }
     public List<Integer> postorderTraversal(TreeNode root) {
-        postOrder(root);
+        
+        postOrdT(root);
 
         return result;
     }
