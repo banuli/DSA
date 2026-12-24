@@ -14,24 +14,30 @@
  * }
  */
 class Solution {
-    int ans = 0;
     int count = 0;
+    int result = Integer.MAX_VALUE;
     public void inOrder(TreeNode root, int k){
         if(root == null) return;
 
         inOrder(root.left,k);
         count++;
         if(count == k){
-            ans = root.val;
+            result = root.val;
             return;
         }
-        inOrder(root.right,k);
+        if(result == Integer.MAX_VALUE){
+            inOrder(root.right,k);
+        }
 
+        return;
     }
+
     public int kthSmallest(TreeNode root, int k) {
         if(root == null) return -1;
 
         inOrder(root,k);
-        return ans;
+
+        return result;
+
     }
 }
