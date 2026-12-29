@@ -1,48 +1,52 @@
 class Solution {
     public String minWindow(String s, String t) {
+        int n = s.length();
+        int m = t.length();
+        int count = m;
 
-        // base case
-        if(s.length()<t.length())return "";
-
-        // populate target string to mashmap
         HashMap<Character,Integer> hm = new HashMap<>();
-        for(char ch:t.toCharArray()){
+        
+        // have a target charcaters in a hashmap
+        for(int i=0;i<m;i++){
+            char ch = t.charAt(i);
             hm.put(ch,hm.getOrDefault(ch,0)+1);
         }
 
-        int count = t.length();
-        int l = 0; int minlen = Integer.MAX_VALUE;
-        int start = 0 ;int end = 0;
+        // use 2 pointer and get the lengths
+        int start=0;
+        int end = 0;
+        int minlen = Integer.MAX_VALUE;
+        int left = 0;
+        for(int right = 0 ; right < n ; right++){
+            char ch1 = s.charAt(right);
 
-        // iterate right
-        for(int r=0;r<s.length();r++){
-            char chr = s.charAt(r);
-            
-            if(hm.containsKey(chr)){
-                if(hm.get(chr) > 0){
+            if(hm.containsKey(ch1)){
+                if(hm.get(ch1) > 0){
                     count--;
                 }
-                hm.put(chr,hm.getOrDefault(chr,0)-1);
+                hm.put(ch1,hm.getOrDefault(ch1,0)-1);
             }
 
             while(count ==0){
-                char chl = s.charAt(l);
-                if(minlen > r-l+1){
-                    minlen = r-l+1;
-                    start = l;
-                    end = r+1;
+                if(minlen > (right-left+1)){
+                    minlen = (right-left+1);
+                    start = left;
+                    end = right+1;
                 }
-                if(hm.containsKey(chl)){
-                    hm.put(chl,hm.getOrDefault(chl,0)+1);
-                    if(hm.get(chl) > 0){
+                char ch2 = s.charAt(left);
+                if(hm.containsKey(ch2)){
+                    hm.put(ch2,hm.getOrDefault(ch2,0)+1);
+                    if(hm.get(ch2) > 0){
                         count++;
                     }
                 }
-                l++;
+                left++;
             }
         }
-        if(minlen == Integer.MAX_VALUE)return "";
+
+        if(minlen == Integer.MAX_VALUE) return "";
 
         return s.substring(start,end);
+        
     }
 }
